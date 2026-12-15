@@ -17,7 +17,7 @@ them before merging. Deployment permissions are granted only where needed. CodeQ
 has a separate job with permission to upload security results; it scans Actions,
 JavaScript, and Python where present on pull requests, main, and a weekly schedule.
 
-The Static site and input safety job runs the existing repository checks on pull requests and pushes to main.
+The Static site and input safety job runs `python3 scripts/check_site.py` on pull requests and pushes to main.
 
 GitHub-hosted workflow logs remain subject to retention and deletion permissions.
 These workflow safeguards do not create an immutable external log archive or an
