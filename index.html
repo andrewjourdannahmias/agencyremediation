@@ -205,7 +205,6 @@ footer.site{background:var(--a950);border-top:1px solid var(--a800);padding:52px
 .dir b{display:block;color:#fff;font:700 .98rem var(--tech);margin-bottom:4px}
 .dir p{margin:0 0 10px;font-family:var(--sans);font-size:.78rem}
 .dir a{display:inline-block;padding:5px 9px;border-radius:6px;background:var(--amber);color:var(--a950);font-weight:700;text-decoration:none}
-.dir a.alt{background:var(--a800);color:#fff;border:1px solid var(--a700)}
 .fine{border-top:1px solid var(--a800);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .fine a{color:#fff}
 
@@ -502,7 +501,7 @@ PROPS.forEach(function(p){
     b.addEventListener("click",function(){jump(p.key);});
     pills.appendChild(el("div",{class:"prop-pill"},[b,el("a",{href:url(p.dom)},[p.dom+" ↗"])]));
   }
-  dir.appendChild(el("div",{},[el("b",{text:p.name}),el("p",{text:p.what.split(". ")[0]+"."}),el("a",{href:url(p.dom),class:p.key==="hall"?"alt":""},[p.dom+" ↗"])]));
+  dir.appendChild(el("div",{},[el("b",{text:p.name}),el("p",{text:p.what.split(". ")[0]+"."}),el("a",{href:url(p.dom)},[p.dom+" ↗"])]));
 });
 SCAN.forEach(function(d){
   zones.appendChild(el("li",{},[el("a",{href:url(d)},[d+" ↗"]),el("span",{class:"live"},[dot(),"Live"])]));
