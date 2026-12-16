@@ -406,7 +406,7 @@ footer.site{background:var(--a950);border-top:1px solid var(--a800);padding:52px
       <h3>Not a contractor, law firm or permit authority</h3>
       <p>Agency Remediation is not a licensed contractor, engineer, environmental consultant, attorney, accountant, franchise broker or permit expediter, and nothing on this website is legal, tax, environmental, engineering or financial advice. Permits, licenses and registrations are issued only by the issuing authorities. Listed requirements are planning notes to be confirmed with the issuing authority and qualified counsel.</p>
       <h3>No securities offered</h3>
-      <p>$VATI, $VGEN and $VAGI are proposed ticker symbols for the Vatigen concept. Vatigen is not a public company, no shares or tokens exist, the symbols are not listed on any exchange, and nothing on this website is an offer to sell or a solicitation of an offer to buy any security.</p>
+      <p>$VATI, $VGEN and $VAGI are proposed ticker symbols for the Vatigen concept. $DU is a proposed ticker symbol for Doctor Unknown. Vatigen is not a public company and has no shares or tokens. Vatigen’s proposed symbols are not listed on any exchange. Nothing on this website is an offer to sell or a solicitation of an offer to buy any security.</p>
       <h3>No franchise offered</h3>
       <p>The Andrew Jourdan technology store and Kayak Cartel are planned franchise concepts. Nothing on this website is an offer to sell a franchise. No franchise will be offered until a Franchise Disclosure Document is prepared and any required state registration is complete.</p>
       <h3>Ownership</h3>
@@ -448,6 +448,7 @@ var PROPS = [
   what:"The personal brand of Andrew Jourdan: independent sales and marketing representation for technology brands, and the hub for every property. Planned to grow into a franchised technology store.",
   scope:["Technology store: first-location lease, permits and sales tax registration","Franchise disclosure document and state registration","Brand trademark","Website: search visibility, client-brand permissions"]},
  {key:"du",name:"Doctor Unknown",dom:"doctorunknown.com",repo:"doctorunknown",stage:"Coming soon",
+  tickers:["$DU"],
   what:"Future business, coming soon. The open-hexagon hex-key mark beside the Doctor Unknown name, over an unknown-molecule background. Contact through a private relay.",
   scope:["Unknown"]},
  {key:"cborg",name:"Cleopatra's Ball · The Four Hebs",dom:"cleopatrasball.org",repo:"cleopatrasball-org",stage:"Charity concept",
@@ -516,7 +517,7 @@ PROPS.forEach(function(p){
   ]);
   if(p.tickers){
     var t=el("div",{class:"tickers"}); p.tickers.forEach(function(s){t.appendChild(el("span",{class:"tick",text:s}));});
-    kv.appendChild(el("div",{},[el("span",{text:"Proposed tickers"}),t]));
+    kv.appendChild(el("div",{},[el("span",{text:p.tickers.length === 1 ? "Proposed ticker" : "Proposed tickers"}),t]));
   }
   var scope=el("ul",{class:"scope"}); p.scope.forEach(function(s){scope.appendChild(el("li",{text:s}));});
   var req=el("button",{type:"button",class:"btn dark sm"},["Request work"]);
@@ -530,7 +531,7 @@ PROPS.forEach(function(p){
   ]));
 });
 if(PROPS.some(function(p){return p.tickers;})){
-  grid.appendChild(el("p",{class:"note",style:"grid-column:1/-1"},["Ticker symbols are proposed for the Vatigen concept only. No shares or tokens exist and nothing is listed or offered. See the legal notice."]));
+  grid.appendChild(el("p",{class:"note",style:"grid-column:1/-1"},["The ticker symbols shown for Vatigen and Doctor Unknown are proposals only. Neither project offers shares or tokens on this site. See the legal notice."]));
 }
 
 /* roles */
