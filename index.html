@@ -59,27 +59,40 @@ section.tint{background:rgba(13,18,27,.55)}
 .tag.std{color:var(--t400);border-color:var(--a600);background:var(--a900)}
 .tag.role{color:var(--brass);border-color:rgba(212,175,55,.4);background:rgba(212,175,55,.08)}
 
-/* launch bar */
-.launch{background:var(--a950);border-bottom:1px solid rgba(212,175,55,.3);padding:9px 0}
-.launch .wrap{display:flex;align-items:center;gap:14px}
-.launch .lbl{font:600 .68rem var(--mono);letter-spacing:.1em;color:var(--brass);text-transform:uppercase;white-space:nowrap}
-.launch ul{list-style:none;margin:0;padding:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
-.launch a{display:inline-flex;align-items:center;gap:6px;font:500 .7rem var(--mono);color:#fff;text-decoration:none;padding:5px 10px;border-radius:6px;background:var(--a900);border:1px solid var(--a700);white-space:nowrap}
-.launch a:hover{border-color:var(--amber);color:var(--amber)}
-
-/* header */
+/* header & telemetry */
 header.top{position:sticky;top:0;z-index:40;background:rgba(7,10,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--a800)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:76px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
 .seal{width:48px;height:48px;border-radius:12px;background:var(--a900);border:1px solid rgba(245,158,11,.5);display:grid;place-items:center;flex:none}
 .seal svg{width:36px;height:36px;color:var(--amber)}
 .brand b{display:block;font:700 1.25rem/1 var(--tech);letter-spacing:.06em;color:#fff}
 .brand small{display:block;font:500 .64rem/1.4 var(--mono);letter-spacing:.12em;color:var(--t400);text-transform:uppercase;margin-top:4px}
-nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
-nav.main a{display:block;color:var(--t300);text-decoration:none;font:500 .88rem var(--sans);padding:9px 11px;border-radius:8px}
-nav.main a:hover{color:var(--amber);background:var(--a900)}
-.menu-btn{display:none;background:var(--a900);border:1px solid var(--a700);color:#fff;font:600 .75rem var(--mono);padding:10px 12px;border-radius:8px;cursor:pointer}
+
+.telemetry{display:flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;background:rgba(13,18,27,.9);border:1px solid var(--a800);font:500 .68rem/1 var(--mono);letter-spacing:.08em;color:var(--t300)}
+.telemetry span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.telemetry .dot{box-shadow:0 0 0 3px rgba(16,185,129,.16),0 0 8px rgba(16,185,129,.65)}
+.telemetry .sep{color:var(--a600)}
+.telemetry a{color:var(--amber);text-decoration:none}
+.telemetry a:hover{text-decoration:underline}
+
+.head-actions{display:flex;gap:8px;align-items:center}
 .head-cta{white-space:nowrap}
+.cmd-btn{display:inline-flex;align-items:center;gap:8px;background:var(--a900);border:1px solid var(--a700);color:var(--t200);font:600 .76rem/1 var(--mono);padding:9px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.cmd-btn:hover{border-color:var(--amber);color:#fff}
+.cmd-btn kbd{font:600 .66rem/1 var(--mono);padding:3px 6px;border-radius:5px;background:var(--a950);border:1px solid var(--a700);color:var(--amber)}
+
+/* command palette */
+.cmd-modal{margin:auto;width:min(620px,calc(100vw - 28px));padding:0;color:var(--t200);background:var(--a900);border:1px solid var(--a600);border-radius:16px;overflow:hidden}
+.cmd-modal::backdrop{background:rgba(4,6,10,.78);backdrop-filter:blur(4px)}
+.cmd-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--a700);background:var(--a950)}
+.cmd-head input{flex:1;background:transparent;border:0;color:#fff;font:500 .9rem var(--mono);outline:none}
+.cmd-head input::placeholder{color:var(--t500)}
+.cmd-list{max-height:380px;overflow-y:auto;padding:10px;display:grid;gap:4px}
+.cmd-grp{font:600 .64rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass);padding:8px 10px 4px}
+.cmd-item{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:9px;padding:9px 12px;color:#fff;font:500 .8rem var(--mono);cursor:pointer;text-decoration:none}
+.cmd-item:hover,.cmd-item:focus-visible,.cmd-item.active{background:var(--a850);border-color:var(--amber);outline:none}
+.cmd-item small{color:var(--t400);font-size:.7rem;white-space:nowrap}
+.cmd-empty{padding:18px 12px;text-align:center;font:500 .78rem var(--mono);color:var(--t400)}
 
 /* hero */
 .hero{padding:56px 0 64px;border-bottom:1px solid var(--a800)}
@@ -151,9 +164,7 @@ nav.main a:hover{color:var(--amber);background:var(--a900)}
 .linkbtn{background:none;border:0;padding:0;font:600 .74rem var(--mono);color:var(--amber);cursor:pointer;text-align:left}
 .linkbtn:hover{text-decoration:underline}
 
-
-/* request */
-/* form fields */
+/* request & form fields */
 .field label{display:block;font:600 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--t300);margin-bottom:6px}
 .field input,.field select,.field textarea{width:100%;background:var(--a950);border:1px solid var(--a700);border-radius:11px;padding:11px 12px;color:#fff;font:500 .88rem var(--mono)}
 .field textarea{font-family:var(--sans);min-height:110px;resize:vertical}
@@ -199,10 +210,7 @@ footer.site{background:var(--a950);border-top:1px solid var(--a800);padding:52px
 .fine a{color:#fff}
 
 @media (max-width:1100px){
-  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--a950);border-bottom:1px solid var(--a800);padding:10px 20px 16px}
-  nav.main.open{display:block}
-  nav.main ul{flex-direction:column}
-  .menu-btn{display:block}
+  .telemetry{display:none}
   .roles{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:960px){
@@ -213,7 +221,7 @@ footer.site{background:var(--a950);border-top:1px solid var(--a800);padding:52px
 @media (max-width:640px){
   .head-cta{display:none}
   .brand small{display:none}
-  .launch .lbl{display:none}
+  .cmd-btn kbd{display:none}
   section{padding:56px 0}
   .props{grid-template-columns:1fr}
   .roles,.request .row{grid-template-columns:1fr}
@@ -226,13 +234,6 @@ footer.site{background:var(--a950);border-top:1px solid var(--a800);padding:52px
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<div class="launch" aria-label="Portfolio websites">
-  <div class="wrap">
-    <span class="lbl">Portfolio network:</span>
-    <ul id="launchList"></ul>
-  </div>
-</div>
 
 <header class="top">
   <div class="wrap">
@@ -247,21 +248,32 @@ footer.site{background:var(--a950);border-top:1px solid var(--a800);padding:52px
       </span>
       <span><b>AGENCY REMEDIATION</b><small>agencyremediation.com · Local Agency Union</small></span>
     </a>
-    <nav class="main" id="nav" aria-label="Main">
-      <ul>
-        <li><a href="#status">Status</a></li>
-        <li><a href="#properties">Properties</a></li>
-        <li><a href="#roles">Specialist Agents</a></li>
-                <li><a href="#request">Request Work</a></li>
-        <li><a href="#charter">Charter</a></li>
-      </ul>
-    </nav>
-    <div style="display:flex;gap:8px;align-items:center">
+
+    <div class="telemetry" aria-label="Portfolio telemetry">
+      <span><i class="dot"></i>9 ZONES LIVE</span>
+      <span class="sep">/</span>
+      <span>8 SPECIALIST ROLES</span>
+      <span class="sep">/</span>
+      <a href="mailto:steward@agencyremediation.com">STEWARD RELAY</a>
+    </div>
+
+    <div class="head-actions">
+      <button class="cmd-btn" id="cmdOpen" type="button" aria-haspopup="dialog" aria-controls="cmdModal">
+        <span>Dispatch</span>
+        <kbd>⌘K</kbd>
+      </button>
       <a class="btn sm head-cta" href="#request">Request Work</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
   </div>
 </header>
+
+<dialog class="cmd-modal steel" id="cmdModal" aria-label="Agency Dispatch Palette">
+  <div class="cmd-head">
+    <input id="cmdInput" type="search" placeholder="Jump to section, open a live domain, or assign a role..." autocomplete="off">
+    <button class="pill" id="cmdClose" type="button">ESC</button>
+  </div>
+  <div class="cmd-list" id="cmdList" role="listbox"></div>
+</dialog>
 
 <main id="main">
 <section class="hero" id="status">
@@ -316,7 +328,6 @@ footer.site{background:var(--a950);border-top:1px solid var(--a800);padding:52px
     <div class="roles" id="roleGrid"></div>
   </div>
 </section>
-
 
 <section id="request" class="tint">
   <div class="wrap">
@@ -468,11 +479,8 @@ var ROLES = [
  {key:"event",name:"Event & Venue Agents",desc:"Venues, crowd safety, performers, rigging, open flame, insurance, releases and the run of show.",icon:"M2 22h20M4 22V12l8-7 8 7v10M9 22v-6h6v6M12 2v3"}
 ];
 
-
 /* portfolio network */
 var SCAN = ["vatigen.com","gyttjaenterprises.com","andrewjourdan.com","doctorunknown.com","cleopatrasball.org","cleopatrasball.com","kayakcartel.com","muckorganics.com","agencyremediation.com"];
-
-var byKey = {all:ALL}; PROPS.forEach(function(p){byKey[p.key]=p;});
 
 function el(tag,attrs,kids){
   var e=document.createElement(tag);
@@ -484,11 +492,10 @@ function dot(c){return el("i",{class:"dot"+(c==="red"?" red":c==="amber"?" amber
 function url(d){return "https://"+d+"/";}
 function propLabel(p){return p.key==="all"?"Portfolio-wide":p.name;}
 
-/* launch bar, hero pills, network list, directory */
-var launch=document.getElementById("launchList"), pills=document.getElementById("heroPills"), zones=document.getElementById("zoneList"), dir=document.getElementById("dir");
+/* hero pills, network list, directory */
+var pills=document.getElementById("heroPills"), zones=document.getElementById("zoneList"), dir=document.getElementById("dir");
 function jump(key){var c=document.getElementById("prop-"+key); if(c){c.scrollIntoView(); c.focus({preventScroll:true});}}
 PROPS.forEach(function(p){
-  launch.appendChild(el("li",{},[el("a",{href:url(p.dom)},[dot(),p.dom+" ↗"])]));
   if(p.key!=="hall"){
     var b=el("button",{type:"button"},[dot(),p.name]);
     b.addEventListener("click",function(){jump(p.key);});
@@ -559,11 +566,91 @@ form.addEventListener("submit",function(e){
   window.location.href="mailto:steward@agencyremediation.com?subject="+encodeURIComponent("Agency request · "+rProp.value+" · "+t.value.trim())+"&body="+encodeURIComponent(draft());
 });
 
-/* mobile menu */
-var mb=document.querySelector(".menu-btn"),nav=document.getElementById("nav");
-mb.addEventListener("click",function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o?"true":"false");});
-nav.addEventListener("click",function(e){if(e.target.tagName==="A"){nav.classList.remove("open");mb.setAttribute("aria-expanded","false");}});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&nav.classList.contains("open")){nav.classList.remove("open");mb.setAttribute("aria-expanded","false");mb.focus();}});
+/* dispatch command palette */
+var modal=document.getElementById("cmdModal"),
+    cOpen=document.getElementById("cmdOpen"),
+    cClose=document.getElementById("cmdClose"),
+    cInput=document.getElementById("cmdInput"),
+    cList=document.getElementById("cmdList"),
+    activeIdx=0,
+    visibleRows=[];
+
+var ITEMS = [
+  {grp:"Sections", label:"Overview & Live Network", meta:"#status", act:function(){location.hash="#status";}},
+  {grp:"Sections", label:"Portfolio Properties", meta:"#properties", act:function(){location.hash="#properties";}},
+  {grp:"Sections", label:"Eight Specialist Roles", meta:"#roles", act:function(){location.hash="#roles";}},
+  {grp:"Sections", label:"Request Agency Work", meta:"#request", act:function(){location.hash="#request";}},
+  {grp:"Sections", label:"Agency Charter", meta:"#charter", act:function(){location.hash="#charter";}},
+  {grp:"Sections", label:"Legal Notice", meta:"#legal", act:function(){location.hash="#legal";}}
+];
+PROPS.forEach(function(p){
+  ITEMS.push({grp:"Property Briefs", label:p.name+" · Scope", meta:"#prop-"+p.key, act:function(){jump(p.key);}});
+});
+PROPS.forEach(function(p){
+  ITEMS.push({grp:"Live Portfolio Sites", label:p.name, meta:p.dom+" ↗", href:url(p.dom)});
+});
+ROLES.forEach(function(r){
+  ITEMS.push({grp:"Assign Specialist Role", label:r.name, meta:"Draft request →", act:function(){
+    rRole.value=r.name; preview();
+    document.getElementById("request").scrollIntoView();
+    document.getElementById("rTitle").focus({preventScroll:true});
+  }});
+});
+
+function setActive(idx){
+  if(!visibleRows.length) return;
+  activeIdx=(idx+visibleRows.length)%visibleRows.length;
+  visibleRows.forEach(function(r,i){
+    if(i===activeIdx){ r.classList.add("active"); r.scrollIntoView({block:"nearest"}); }
+    else r.classList.remove("active");
+  });
+}
+
+function renderCmd(q){
+  cList.innerHTML="";
+  visibleRows=[];
+  activeIdx=0;
+  var term=(q||"").trim().toLowerCase(), lastGrp="";
+  ITEMS.forEach(function(it){
+    if(term && (it.label+" "+it.meta+" "+it.grp).toLowerCase().indexOf(term)===-1) return;
+    if(it.grp!==lastGrp){
+      lastGrp=it.grp;
+      cList.appendChild(el("div",{class:"cmd-grp",text:it.grp}));
+    }
+    var row=it.href
+      ? el("a",{class:"cmd-item",href:it.href,role:"option"},[el("span",{text:it.label}),el("small",{text:it.meta})])
+      : el("button",{type:"button",class:"cmd-item",role:"option"},[el("span",{text:it.label}),el("small",{text:it.meta})]);
+    row.addEventListener("click",function(){ modal.close(); if(it.act) it.act(); });
+    visibleRows.push(row);
+    cList.appendChild(row);
+  });
+  if(!visibleRows.length){
+    cList.appendChild(el("div",{class:"cmd-empty",text:"No matching section, property, or specialist role."}));
+  } else {
+    setActive(0);
+  }
+}
+
+cOpen.addEventListener("click",function(){
+  cInput.value="";
+  renderCmd("");
+  modal.showModal();
+  cInput.focus();
+});
+cClose.addEventListener("click",function(){ modal.close(); });
+modal.addEventListener("click",function(e){ if(e.target===modal) modal.close(); });
+cInput.addEventListener("input",function(){ renderCmd(cInput.value); });
+cInput.addEventListener("keydown",function(e){
+  if(e.key==="ArrowDown"){ e.preventDefault(); setActive(activeIdx+1); }
+  else if(e.key==="ArrowUp"){ e.preventDefault(); setActive(activeIdx-1); }
+  else if(e.key==="Enter" && visibleRows[activeIdx]){ e.preventDefault(); visibleRows[activeIdx].click(); }
+});
+document.addEventListener("keydown",function(e){
+  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="k"){
+    e.preventDefault();
+    modal.open ? modal.close() : cOpen.click();
+  }
+});
 })();
 </script>
 </body>
