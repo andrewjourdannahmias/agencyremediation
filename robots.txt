@@ -1,5 +1,12 @@
-# robots.txt for https://agencyremediation.com/
 User-agent: *
 Allow: /
+
+User-agent: GPTBot
+User-agent: Google-Extended
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Applebot-Extended
+Disallow: /
 
 Sitemap: https://agencyremediation.com/sitemap.xml
