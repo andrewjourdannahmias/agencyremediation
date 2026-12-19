@@ -512,7 +512,7 @@ var grid=document.getElementById("propGrid");
 PROPS.forEach(function(p){
   var kv=el("div",{class:"kv"},[
     el("div",{},[el("span",{text:"Live site"}),el("b",{},[el("a",{href:url(p.dom),style:"color:#fff"},[p.dom+" ↗"])])]),
-    el("div",{},[el("span",{text:"Repository"}),el("b",{text:"andrewjourdan/"+p.repo})])
+    el("div",{},[el("span",{text:"Repository"}),el("b",{text:"andrewjourdannahmias/"+p.repo})])
   ]);
   if(p.tickers){
     var t=el("div",{class:"tickers"}); p.tickers.forEach(function(s){t.appendChild(el("span",{class:"tick",text:s}));});
