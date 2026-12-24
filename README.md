@@ -10,6 +10,6 @@ From the repository root, run `python3 -m http.server 8000` and open [localhost:
 
 ## Deployment
 
-GitHub Pages publishes the root of `main`. `index.html` is the homepage, and `CNAME` associates the site with its custom domain. Cloudflare manages public DNS and sets the `X-Content-Type-Options: nosniff` response header for the apex and `www` hostnames.
+GitHub Pages deploys the root of `main`, and `CNAME` associates that deployment with the custom domain. Visitors to https://agencyremediation.com/ are served through Cloudflare from a separate copy of this repository, so update that copy after merging. `index.html` is the homepage. Cloudflare manages public DNS and sets the `X-Content-Type-Options: nosniff` response header for the apex and `www` hostnames.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for review steps and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
