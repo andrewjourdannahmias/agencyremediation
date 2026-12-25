@@ -15,3 +15,7 @@ GitHub Pages deploys the root of `main`, and `CNAME` associates that deployment 
 The fonts (Chakra Petch, Inter and JetBrains Mono) are self-hosted in `fonts/`, so visitors' browsers send no requests to Google. They are licensed under the SIL Open Font License 1.1; license texts are in `fonts/licenses/`.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for review steps and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
+
+## Protecting unpublished work
+
+See the [rights notice](LICENSE) for reuse and attribution terms. Keep unpublished plans, pricing, partner negotiations and other confidential details out of website files, commit history, issues and pull requests. Use access-controlled storage and agree on confidentiality terms before sharing sensitive details. A copyright notice does not make public information confidential.
